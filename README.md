@@ -5,6 +5,23 @@ A JSON file containing the current version of various server software packages. 
 
 For now, the easiest way to access the file is via: https://raw.githubusercontent.com/adcaudill/current_versions/main/current_versions.json
 
+## Format
+
+Each entry under `software` maps release lines to the newest version available for them:
+
+```json
+"nginx": {
+	"latest": "1.31.10",
+	"1.31": "1.31.10",
+	"1.30": "1.30.8"
+}
+```
+
+* `latest` is always present: the newest release of the product. Existing consumers can rely on it alone.
+* Other keys are `major.minor` release lines that are still maintained, each mapped to that line's newest version. For nginx these are the mainline (odd minor) and stable (even minor) lines.
+* When a product lists release lines, a line that is **not** listed is no longer maintained.
+* A line may map to a version on a different line when its users should upgrade to that one (for example, Apache Tomcat `10.0` maps to the newest `10.1` release).
+
 ## Updates
 
 If you find a package listed with an outdated version number, please open a PR to correct it! Thanks!
