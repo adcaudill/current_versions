@@ -22,6 +22,21 @@ Each entry under `software` maps release lines to the newest version available f
 * When a product lists release lines, a line that is **not** listed is no longer maintained.
 * A line may map to a version on a different line when its users should upgrade to that one (for example, Apache Tomcat `10.0` maps to the newest `10.1` release).
 
+## Sources
+
+Every entry is updated daily by a script in [`scripts/`](scripts), and changes arrive as an automated pull request:
+
+| Entry | Source |
+|-------|--------|
+| `apache_httpd` | httpd.apache.org |
+| `apache_tomcat` | tomcat.apache.org |
+| `nginx` | nginx.org |
+| `php` | php.net |
+| `wordpress` | wordpress.org |
+| `openssl`, `python`, `perl` | [endoflife.date](https://endoflife.date) (`update_endoflife.py`; add a product by adding it to `PRODUCTS`) |
+
+`aspnet`, `aspnet_mvc`, and `iis` change rarely and are maintained by hand.
+
 ## Updates
 
 If you find a package listed with an outdated version number, please open a PR to correct it! Thanks!
