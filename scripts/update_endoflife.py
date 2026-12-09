@@ -24,6 +24,17 @@ PRODUCTS = {
     "openssl": "openssl",
     "python": "python",
     "perl": "perl",
+    "kibana": "kibana",
+    "jira": "jira-software",
+    "confluence": "confluence",
+}
+
+# Products whose release lines and rolling releases are tracked apart:
+# endoflife.date product -> (key for its maintained lines, key for its
+# newest rolling release). Jenkins: LTS lines (2.580.3, named "2.580") and
+# weekly releases (2.594, in the cycle named "2"), which have no lines.
+SPLIT = {
+    "jenkins": ("jenkins", "jenkins_weekly"),
 }
 
 VERSION_RE = re.compile(r"^\d+\.\d+(?:\.\d+)*$")
@@ -41,11 +52,14 @@ def fetch_releases(product):
     return doc["result"]["releases"]
 
 
-def maintained_lines(releases):
-    """Map each maintained major.minor line to its newest release."""
+def maintained_lines(releases, named_only=False):
+    """Map each maintained major.minor line to its newest release. With
+    named_only, only releases whose cycle is named as a line count."""
     lines = {}
     for r in releases:
         if r.get("isEol") or not r.get("latest"):
+            continue
+        if named_only and not LINE_RE.match(r.get("name", "")):
             continue
         version = r["latest"].get("name", "")
         if not VERSION_RE.match(version):
@@ -56,6 +70,18 @@ def maintained_lines(releases):
         if line not in lines or version_key(version) > version_key(lines[line]):
             lines[line] = version
     return lines
+
+
+def rolling_latest(releases):
+    """The newest maintained release of cycles not named as a line."""
+    best = None
+    for r in releases:
+        if r.get("isEol") or not r.get("latest") or LINE_RE.match(r.get("name", "")):
+            continue
+        version = r["latest"].get("name", "")
+        if VERSION_RE.match(version) and (best is None or version_key(version) > version_key(best)):
+            best = version
+    return best
 
 
 def build_entry(lines):
@@ -87,6 +113,24 @@ def main():
         if data["software"].get(key) != entry:
             data["software"][key] = entry
             changed.append(f"{key}={entry['latest']}")
+
+    for product, (lines_key, rolling_key) in SPLIT.items():
+        try:
+            releases = fetch_releases(product)
+        except Exception as e:  # network or format problems: keep existing data
+            print(f"Error fetching {product} from endoflife.date: {e}", file=sys.stderr)
+            failed.extend([lines_key, rolling_key])
+            continue
+        lines = maintained_lines(releases, named_only=True)
+        rolling = rolling_latest(releases)
+        if not lines or not rolling:
+            print(f"No maintained {product} releases found; keeping existing data.", file=sys.stderr)
+            failed.extend([lines_key, rolling_key])
+            continue
+        for key, entry in ((lines_key, build_entry(lines)), (rolling_key, {"latest": rolling})):
+            if data["software"].get(key) != entry:
+                data["software"][key] = entry
+                changed.append(f"{key}={entry['latest']}")
 
     if changed:
         with open(JSON_PATH, "w", encoding="utf-8") as f:
