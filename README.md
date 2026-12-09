@@ -21,6 +21,7 @@ Each entry under `software` maps release lines to the newest version available f
 * Other keys are `major.minor` release lines that are still maintained, each mapped to that line's newest version. For nginx these are the mainline (odd minor) and stable (even minor) lines.
 * When a product lists release lines, a line that is **not** listed is no longer maintained.
 * A line may map to a version on a different line when its users should upgrade to that one (for example, Apache Tomcat `10.0` maps to the newest `10.1` release).
+* A product with both release lines and rolling releases has a key for each. Jenkins: `jenkins` lists the maintained LTS lines (`2.580` → `2.580.3`, and `latest`, the newest LTS release); `jenkins_weekly` has only `latest`, the newest weekly release (two-part versions, such as `2.594`).
 
 ## Sources
 
@@ -33,7 +34,7 @@ Every entry is updated daily by a script in [`scripts/`](scripts), and changes a
 | `nginx` | nginx.org |
 | `php` | php.net |
 | `wordpress` | wordpress.org |
-| `openssl`, `python`, `perl` | [endoflife.date](https://endoflife.date) (`update_endoflife.py`; add a product by adding it to `PRODUCTS`) |
+| `openssl`, `python`, `perl`, `kibana`, `jira` (Jira Software), `confluence`, `jenkins`, `jenkins_weekly` | [endoflife.date](https://endoflife.date) (`update_endoflife.py`; add a product by adding it to `PRODUCTS`) |
 
 `aspnet`, `aspnet_mvc`, and `iis` change rarely and are maintained by hand.
 
