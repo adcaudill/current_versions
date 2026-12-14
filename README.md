@@ -32,6 +32,8 @@ Every entry is updated daily by a script in [`scripts/`](scripts), and changes a
 | `apache_httpd` | httpd.apache.org |
 | `apache_tomcat` | tomcat.apache.org |
 | `nginx` | nginx.org |
+| `openssh` | the portable releases on cdn.openbsd.org (`latest` only, without the portable patch level: OpenSSH maintains only its latest release) |
+| `dropbear` | the release tags of [mkj/dropbear](https://github.com/mkj/dropbear) (`latest` only) |
 | `php` | php.net |
 | `wordpress` | wordpress.org |
 | `openssl`, `python`, `perl`, `kibana`, `jira` (Jira Software), `confluence`, `jenkins`, `jenkins_weekly` | [endoflife.date](https://endoflife.date) (`update_endoflife.py`; add a product by adding it to `PRODUCTS`) |
