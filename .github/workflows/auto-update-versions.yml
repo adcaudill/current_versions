@@ -28,6 +28,7 @@ jobs:
           python3 update_endoflife.py
           python3 update_openssh.py
           python3 update_dropbear.py
+          python3 update_druid.py
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
