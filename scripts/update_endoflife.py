@@ -29,6 +29,7 @@ PRODUCTS = {
     "confluence": "confluence",
     "apache_airflow": "apache-airflow",
     "apache_spark": "apache-spark",
+    "grafana": "grafana",
 }
 
 # Products whose release lines and rolling releases are tracked apart:
