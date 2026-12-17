@@ -118,6 +118,9 @@
 		},
 		"apache_hugegraph": {
 			"latest": "1.7.0"
+		},
+		"apache_ofbiz": {
+			"latest": "24.09.09"
 		}
 	}
 }
