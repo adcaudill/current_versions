@@ -22,6 +22,7 @@ URLS = {
 PRODUCTS = {
     "apache_druid": ("apache/druid", re.compile(r"^druid-(\d+)\.(\d+)\.(\d+)$"), "releases"),
     "apache_hugegraph": ("apache/hugegraph", re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$"), "releases"),
+    "apache_superset": ("apache/superset", re.compile(r"^(\d+)\.(\d+)\.(\d+)$"), "releases"),
     # OFBiz tags its releases (release24.09.09) without publishing them.
     "apache_ofbiz": ("apache/ofbiz-framework", re.compile(r"^release(\d+)\.(\d+)\.(\d+)$"), "tags"),
 }
