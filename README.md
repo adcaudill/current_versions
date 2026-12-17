@@ -36,7 +36,7 @@ Every entry is updated daily by a script in [`scripts/`](scripts), and changes a
 | `dropbear` | the release tags of [mkj/dropbear](https://github.com/mkj/dropbear) (`latest` only) |
 | `php` | php.net |
 | `wordpress` | wordpress.org |
-| `openssl`, `python`, `perl`, `kibana`, `jira` (Jira Software), `confluence`, `jenkins`, `jenkins_weekly` | [endoflife.date](https://endoflife.date) (`update_endoflife.py`; add a product by adding it to `PRODUCTS`) |
+| `openssl`, `python`, `perl`, `kibana`, `jira` (Jira Software), `confluence`, `apache_airflow`, `jenkins`, `jenkins_weekly` | [endoflife.date](https://endoflife.date) (`update_endoflife.py`; add a product by adding it to `PRODUCTS`) |
 
 `aspnet`, `aspnet_mvc`, and `iis` change rarely and are maintained by hand.
 
