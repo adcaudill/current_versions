@@ -37,7 +37,7 @@ Every entry is updated daily by a script in [`scripts/`](scripts), and changes a
 | `apache_druid`, `apache_hugegraph`, `apache_ofbiz` | their GitHub releases, or tags for OFBiz (`update_github_releases.py`, `latest` only: each maintains only its newest release; add a product by adding it to `PRODUCTS`) |
 | `php` | php.net |
 | `wordpress` | wordpress.org |
-| `openssl`, `python`, `perl`, `kibana`, `jira` (Jira Software), `confluence`, `apache_airflow`, `jenkins`, `jenkins_weekly` | [endoflife.date](https://endoflife.date) (`update_endoflife.py`; add a product by adding it to `PRODUCTS`) |
+| `openssl`, `python`, `perl`, `kibana`, `jira` (Jira Software), `confluence`, `apache_airflow`, `apache_spark`, `jenkins`, `jenkins_weekly` | [endoflife.date](https://endoflife.date) (`update_endoflife.py`; add a product by adding it to `PRODUCTS`) |
 
 `aspnet`, `aspnet_mvc`, and `iis` change rarely and are maintained by hand.
 

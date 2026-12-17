@@ -28,6 +28,7 @@ PRODUCTS = {
     "jira": "jira-software",
     "confluence": "confluence",
     "apache_airflow": "apache-airflow",
+    "apache_spark": "apache-spark",
 }
 
 # Products whose release lines and rolling releases are tracked apart:
