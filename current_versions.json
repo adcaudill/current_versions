@@ -115,6 +115,9 @@
 		},
 		"apache_druid": {
 			"latest": "39.0.0"
+		},
+		"apache_hugegraph": {
+			"latest": "1.7.0"
 		}
 	}
 }
