@@ -34,7 +34,7 @@ Every entry is updated daily by a script in [`scripts/`](scripts), and changes a
 | `nginx` | nginx.org |
 | `openssh` | the portable releases on cdn.openbsd.org (`latest` only, without the portable patch level: OpenSSH maintains only its latest release) |
 | `dropbear` | the release tags of [mkj/dropbear](https://github.com/mkj/dropbear) (`latest` only) |
-| `apache_druid`, `apache_hugegraph`, `apache_ofbiz`, `apache_superset` | their GitHub releases, or tags for OFBiz (`update_github_releases.py`, `latest` only: each maintains only its newest release; add a product by adding it to `PRODUCTS`) |
+| `aiohttp`, `apache_druid`, `apache_hugegraph`, `apache_ofbiz`, `apache_superset` | their GitHub releases, or tags for OFBiz (`update_github_releases.py`, `latest` only: each maintains only its newest release; add a product by adding it to `PRODUCTS`) |
 | `php` | php.net |
 | `wordpress` | wordpress.org |
 | `openssl`, `python`, `perl`, `kibana`, `jira` (Jira Software), `confluence`, `apache_airflow`, `apache_spark`, `grafana`, `jetty` (Eclipse Jetty), `jenkins`, `jenkins_weekly` | [endoflife.date](https://endoflife.date) (`update_endoflife.py`; add a product by adding it to `PRODUCTS`) |

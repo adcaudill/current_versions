@@ -20,6 +20,7 @@ URLS = {
 
 # current_versions key -> (repository, tag pattern, source)
 PRODUCTS = {
+    "aiohttp": ("aio-libs/aiohttp", re.compile(r"^v(\d+)\.(\d+)\.(\d+)$"), "releases"),
     "apache_druid": ("apache/druid", re.compile(r"^druid-(\d+)\.(\d+)\.(\d+)$"), "releases"),
     "apache_hugegraph": ("apache/hugegraph", re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$"), "releases"),
     "apache_superset": ("apache/superset", re.compile(r"^(\d+)\.(\d+)\.(\d+)$"), "releases"),
