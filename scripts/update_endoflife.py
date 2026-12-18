@@ -30,6 +30,7 @@ PRODUCTS = {
     "apache_airflow": "apache-airflow",
     "apache_spark": "apache-spark",
     "grafana": "grafana",
+    "jetty": "eclipse-jetty",
 }
 
 # Products whose release lines and rolling releases are tracked apart:
