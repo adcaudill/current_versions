@@ -1,11 +1,27 @@
-# current_versions
+# current_versions (retired)
+
+**This repository is retired, and its data is no longer updated** (last on 23 December 2026).
+
+The data now lives in [yawast](https://github.com/adcaudill/yawast2), which it was made for, in a new format with end-of-life dates:
+
+- [`internal/versions/software.json`](https://github.com/adcaudill/yawast2/blob/main/internal/versions/software.json): each product's newest release, its release lines, and when support for each ends, updated twice a week.
+- [`internal/versions/sources.yaml`](https://github.com/adcaudill/yawast2/blob/main/internal/versions/sources.yaml): the products and where their versions come from. Corrections are welcome there.
+
+`current_versions.json` stays here, unchanged, for tools that still read it. What it says gets older every day: releases after that date are unknown to it. For the same data from its main source, see [endoflife.date](https://endoflife.date/).
+
+What follows describes the repository as it was.
+
+---
+
+## About
+
 A JSON file containing the current version of various server software packages. This is intended for use with security scanning tools.
 
-## Getting the file
+### Getting the file
 
 For now, the easiest way to access the file is via: https://raw.githubusercontent.com/adcaudill/current_versions/main/current_versions.json
 
-## Format
+### Format
 
 Each entry under `software` maps release lines to the newest version available for them:
 
@@ -23,7 +39,7 @@ Each entry under `software` maps release lines to the newest version available f
 * A line may map to a version on a different line when its users should upgrade to that one (for example, Apache Tomcat `10.0` maps to the newest `10.1` release).
 * A product with both release lines and rolling releases has a key for each. Jenkins: `jenkins` lists the maintained LTS lines (`2.580` → `2.580.3`, and `latest`, the newest LTS release); `jenkins_weekly` has only `latest`, the newest weekly release (two-part versions, such as `2.594`).
 
-## Sources
+### Sources
 
 Every entry is updated daily by a script in [`scripts/`](scripts), and changes arrive as an automated pull request:
 
@@ -41,10 +57,10 @@ Every entry is updated daily by a script in [`scripts/`](scripts), and changes a
 
 `aspnet`, `aspnet_mvc`, and `iis` change rarely and are maintained by hand.
 
-## Updates
+### Updates
 
 If you find a package listed with an outdated version number, please open a PR to correct it! Thanks!
 
-## License
+### License
 
 This data is licensed under the MIT license, and is thus available under very liberal terms. See the [LICENSE](https://github.com/adcaudill/current_versions/blob/main/LICENSE) file for details.
